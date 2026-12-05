@@ -1,0 +1,5 @@
+export const ADMIN_USERS_PAGE_SIZE = 10;
+
+export const REGISTRATION_REQUESTS_PAGE_SIZE = 10;
+
+export const JOB_APPLICATIONS_PAGE_SIZE = 10;

@@ -1,0 +1,25 @@
+# AI indexing exclusions (mirrors .cursorignore for non-Cursor tools)
+# See agent-security-rules/ for behavioral policies.
+
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.testing.example
+
+**/*.pem
+**/*.key
+**/credentials.json
+**/storage/*.key
+
+**/node_modules/
+**/vendor/
+**/dist/
+**/bootstrap/cache/
+
+/db_data/
+**/storage/logs/
+**/storage/framework/
+
+.cursor/plans/
+.idea/
+.vscode/

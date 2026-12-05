@@ -1,0 +1,44 @@
+# Docker / local data
+/db_data/
+
+# IDE & OS
+.cursor/plans/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Logs & temp
+*.log
+*.tmp
+*.swp
+*~
+
+# Root env (if used)
+.env
+.env.*
+!.env.example
+
+# Allowed env examples (needed by init.sh / tests)
+!/crm-backend/.env.testing.example
+
+# --- Backend (Laravel) ---
+/crm-backend/vendor/
+/crm-backend/.env
+/crm-backend/.env.backup
+/crm-backend/.phpunit.result.cache
+/crm-backend/storage/*.key
+/crm-backend/storage/logs/
+/crm-backend/storage/framework/cache/data/*
+/crm-backend/storage/framework/sessions/*
+/crm-backend/storage/framework/views/*
+/crm-backend/bootstrap/cache/*
+!/crm-backend/bootstrap/cache/.gitignore
+
+# --- Frontend (Vite + React) ---
+/crm-frontend/node_modules/
+/crm-frontend/dist/
+/crm-frontend/.env
+/crm-frontend/.env.local
+/crm-frontend/.env.*.local

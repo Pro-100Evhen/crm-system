@@ -1,0 +1,298 @@
+@keyframes assistant-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes assistant-fab-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 25px -5px rgb(79 70 229 / 0.35),
+      0 0 0 0 rgb(99 102 241 / 0.45);
+  }
+  50% {
+    box-shadow:
+      0 10px 25px -5px rgb(79 70 229 / 0.35),
+      0 0 0 10px rgb(99 102 241 / 0);
+  }
+}
+
+@keyframes assistant-hint-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes assistant-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes assistant-header-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes assistant-typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.assistant-panel {
+  animation: assistant-panel-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom right;
+}
+
+.assistant-widget-anchor {
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.assistant-widget-anchor--panel-open {
+  z-index: 101;
+}
+
+/* Не перекривати поле вводу та кнопку «Надіслати» в модулі комунікації */
+.assistant-widget-anchor--communication {
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+.assistant-widget-anchor--communication .assistant-support-hint {
+  display: none !important;
+}
+
+.assistant-fab {
+  animation: assistant-fab-pulse 2.4s ease-in-out infinite;
+  box-shadow:
+    0 8px 20px -6px rgb(79 70 229 / 0.45),
+    0 2px 6px rgb(15 23 42 / 0.12);
+}
+
+.assistant-fab--compact {
+  animation-duration: 3.2s;
+}
+
+.assistant-fab--open {
+  animation: none;
+}
+
+.assistant-fab-mobile-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: rgb(52 211 153);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgb(52 211 153 / 0.35);
+}
+
+.assistant-panel--compact {
+  left: max(0.5rem, env(safe-area-inset-left, 0px));
+  right: max(0.5rem, env(safe-area-inset-right, 0px));
+  bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  height: min(72dvh, calc(100dvh - 5.75rem - env(safe-area-inset-bottom, 0px)));
+  min-height: 18rem;
+  max-height: calc(100dvh - 5.75rem - env(safe-area-inset-bottom, 0px));
+  border-radius: 1rem;
+  transform-origin: bottom center;
+}
+
+@supports not (height: 1dvh) {
+  .assistant-panel--compact {
+    height: min(72vh, calc(100vh - 5.75rem - env(safe-area-inset-bottom, 0px)));
+    max-height: calc(100vh - 5.75rem - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 639px) {
+  .assistant-fab {
+    animation: none;
+  }
+
+  .assistant-support-hint {
+    display: none !important;
+  }
+}
+
+.assistant-support-hint {
+  animation: assistant-hint-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.assistant-message {
+  animation: assistant-message-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.assistant-header-gradient {
+  background: linear-gradient(120deg, #4f46e5 0%, #6366f1 35%, #818cf8 70%, #4f46e5 100%);
+  background-size: 200% 200%;
+  animation: assistant-header-shimmer 8s ease infinite;
+}
+
+.assistant-typing-dot {
+  animation: assistant-typing-bounce 1.2s ease-in-out infinite;
+}
+
+.assistant-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.assistant-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.assistant-quick-btn {
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.assistant-quick-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(79 70 229 / 0.12);
+}
+
+.assistant-quick-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.assistant-resize-handle {
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.assistant-quick-scroll {
+  overscroll-behavior: contain;
+}
+
+.assistant-quick-panel {
+  animation: assistant-quick-panel-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes assistant-quick-panel-in {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 10rem;
+  }
+}
+
+/* Темна тема: суцільні поверхні без liquid glass */
+.dark .assistant-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.dark .assistant-panel .bg-white,
+.dark .assistant-panel .bg-slate-50,
+.dark .assistant-panel .bg-slate-50\/80,
+.dark .assistant-panel .bg-slate-50\/60 {
+  background-color: var(--color-surface-muted) !important;
+}
+
+.dark .assistant-panel .hover\:bg-slate-50:hover {
+  background-color: var(--color-hover-surface) !important;
+}
+
+.dark .assistant-panel .border-slate-100,
+.dark .assistant-panel .border-slate-200 {
+  border-color: var(--color-border) !important;
+}
+
+.dark .assistant-panel .text-slate-800,
+.dark .assistant-panel .text-slate-700 {
+  color: var(--color-text-primary) !important;
+}
+
+.dark .assistant-panel .text-slate-600 {
+  color: var(--color-text-secondary) !important;
+}
+
+.dark .assistant-panel .text-slate-500,
+.dark .assistant-panel .text-slate-400 {
+  color: var(--color-text-muted) !important;
+}
+
+.dark .assistant-panel .bg-indigo-50\/70 {
+  background-color: var(--color-surface-muted) !important;
+}
+
+.dark .assistant-panel .border-indigo-100 {
+  border-color: var(--color-border) !important;
+}
+
+.dark .assistant-panel .text-indigo-900 {
+  color: #e0e7ff !important;
+}
+
+.dark .assistant-panel .assistant-quick-btn {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .assistant-panel .assistant-quick-btn:hover:not(:disabled) {
+  background-color: #312e81 !important;
+  border-color: #4f46e5 !important;
+  color: #e0e7ff !important;
+}
+
+.dark .assistant-panel .assistant-chat-input {
+  background-color: var(--color-surface-muted) !important;
+  border-color: var(--color-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.dark .assistant-fab-hint {
+  background-color: var(--color-surface-elevated) !important;
+  border-color: var(--color-border) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-panel,
+  .assistant-fab,
+  .assistant-support-hint,
+  .assistant-message,
+  .assistant-header-gradient,
+  .assistant-typing-dot,
+  .assistant-quick-panel {
+    animation: none !important;
+  }
+}

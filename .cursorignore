@@ -1,0 +1,31 @@
+# Secrets and environment
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.testing.example
+
+# Credentials and keys
+**/*.pem
+**/*.key
+**/credentials.json
+**/storage/*.key
+
+# Dependencies and build artifacts
+**/node_modules/
+**/vendor/
+**/dist/
+**/bootstrap/cache/
+
+# Runtime and local data
+/db_data/
+**/storage/logs/
+**/storage/framework/
+
+# IDE and OS noise
+.cursor/plans/
+.idea/
+.vscode/
+**/.DS_Store
+
+# Large lockfiles (optional — reduces index noise)
+**/package-lock.json

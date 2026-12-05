@@ -1,0 +1,16 @@
+---
+description: Security policies for AI agents in crm-system monorepo
+alwaysApply: true
+---
+
+# Agent security rules
+
+Before any task, follow the policies in `agent-security-rules/` at the repository root:
+
+- [NO_ENV_ACCESS.md](../../agent-security-rules/NO_ENV_ACCESS.md) — never read `.env*` or expose secrets
+- [NO_SECRETS_IN_OUTPUT.md](../../agent-security-rules/NO_SECRETS_IN_OUTPUT.md) — no credentials in commits, logs, or responses
+- [SCOPE.md](../../agent-security-rules/SCOPE.md) — allowed directories and change boundaries
+
+Also see [AGENTS.md](../../AGENTS.md) for monorepo overview.
+
+Use `.env.example` files when env structure is needed — never real `.env` files.
